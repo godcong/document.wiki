@@ -6,6 +6,7 @@ frp_0.25.3_linux_amd64.tar.gz
 3）云服务器防火墙设置开放你要开放的端口。
 4）ssh登录云端服务器（如果不会，我无能为力）
 5）下载（或上传刚才下载的）frp文件并解压。
+```
 $ cd /home
 $ mkdir frp
 $ cd frp
@@ -14,7 +15,9 @@ $ tar zxvf frp_0.25.3_linux_amd64.tar.gz
 $ cd ../frp_0.25.3_linux_amd64
 $ mv * ./
 $ cd ..
+```
 6）配置frps.ini
+```
 [common]
 # 状态监听
 bind_addr = 0.0.0.0
@@ -39,23 +42,18 @@ dashboard_pwd = jumbycc
 
 # 可以不设置（必须和客户端一直）
 tcp_mux = true
-
-
+```
 7）执行 
+```
 $ ./frps -c ./frps.ini 
-如需后台执行：
+//如需服务器后台执行，使用下面的命令（一般选择后台执行）：
 $ nohup ./frps -c ./frps.ini 
-
+```
 下面开始配置K3客户端
-
- 
 
 首先是全局设置，这里输入你的服务器地址（就你买的那个），端口填7000
 http穿透服务端口填80，（如果想要外网群晖APP访问本地群晖就设置成：5000，类似moments等软件会访问5000端口）
 token填写和服务器一致的password
-
- 
-
 
 添加一个解析：
 域名类型选自定义域名：
